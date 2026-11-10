@@ -24,14 +24,14 @@
   --seal:#e46a5f; --ok:#74c483; --ok-soft:#1b3322; --bad:#f07f72; --bad-soft:#3a1d1a; color-scheme:dark}
 
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.3;margin:0}
 p{margin:0}
-.wrap{max-width:920px;margin:0 auto}
+.wrap{max-width:900px;margin:0 auto}
 
 /* header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
@@ -42,6 +42,7 @@ p{margin:0}
 .caseno{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);letter-spacing:.08em}
 .slips{display:flex;gap:5px;align-items:center}
 .slip{width:14px;height:30px;border-radius:3px;border:1.5px solid var(--line);background:var(--surface);transition:background .3s,border-color .3s}
+.slip.mine{border:2.5px solid var(--patina)}
 .slip.on{background:var(--bronze);border-color:var(--bronze)}
 .slips span{font-size:.78rem;color:var(--muted);margin-left:4px;font-variant-numeric:tabular-nums}
 .timer{display:flex;align-items:center;gap:6px}
@@ -65,52 +66,61 @@ main{display:grid;gap:22px;padding-top:26px}
 .card h3{font-size:1.25rem}
 .narr{font-family:var(--f-display);font-size:1.15rem;line-height:1.95;display:grid;gap:10px;max-width:60ch}
 .narr p:last-child{color:var(--seal);font-weight:700}
-.quote{font-family:var(--f-display);font-size:1.3rem;line-height:1.8;padding:12px 16px;background:var(--bronze-soft);border-left:4px solid var(--bronze);border-radius:4px}
-.quote small{display:block;font-family:var(--f-body);font-size:.75rem;color:var(--muted);letter-spacing:.1em}
-.note{font-size:.88rem;color:var(--muted);padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+.quote{font-family:var(--f-display);font-size:1.3rem;line-height:1.8;padding:12px 16px;background:var(--bronze-soft);border-left:4px solid var(--bronze);border-radius:4px;display:grid;gap:4px}
+.quote small{font-family:var(--f-body);font-size:.75rem;color:var(--muted);letter-spacing:.1em}
+.quote .bh{font-family:var(--f-body);font-size:.95rem;color:var(--muted);line-height:1.6}
+.quote .bh b{color:var(--bronze);font-weight:700;margin-right:6px}
+.note{font-size:.9rem;color:var(--muted);padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
 .note strong{color:var(--ink)}
-.lbl{font-size:.8rem;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.lbl{font-size:.82rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;cursor:pointer;transition:all .15s}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 15px;cursor:pointer;transition:all .15s}
 .chip:hover{border-color:var(--patina)}
 .chip[aria-pressed="true"]{background:var(--patina);border-color:var(--patina);color:var(--surface);font-weight:700}
-.field{width:100%;border:1px solid var(--line);background:var(--sunk);border-radius:8px;padding:10px 12px;resize:vertical;min-height:80px}
+.chip.sm{font-size:.88rem;padding:3px 12px}
+.field{width:100%;border:1px solid var(--line);background:var(--sunk);border-radius:8px;padding:10px 12px;resize:vertical;min-height:64px}
 input.field{min-height:0}
-.btn{border:0;background:var(--patina);color:var(--surface);border-radius:8px;padding:9px 18px;cursor:pointer;font-weight:700}
+.btn{border:0;background:var(--patina);color:var(--surface);border-radius:8px;padding:10px 20px;cursor:pointer;font-weight:700}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:none;color:var(--patina);border:1.5px solid var(--patina)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
 
 /* options */
 .opts{display:grid;gap:8px}
-.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 14px;cursor:pointer;transition:border-color .15s}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:12px 14px;cursor:pointer;transition:border-color .15s}
 .opt:hover{border-color:var(--patina)}
 .opt.sel{border-color:var(--patina);background:var(--patina-soft)}
 .opt.good{border-color:var(--ok);background:var(--ok-soft)}
 .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
-.opt .fb{display:block;font-size:.88rem;color:var(--muted);margin-top:4px}
-.opt.wen{font-family:var(--f-display);font-size:1.1rem}
-.fbline{font-size:.92rem;padding:8px 12px;border-radius:8px}
+.opt .fb{display:block;font-size:.9rem;color:var(--muted);margin-top:4px}
+.opt.wen{font-family:var(--f-display);font-size:1.12rem}
+.opt .sub{display:block;font-family:var(--f-body);font-size:.88rem;color:var(--muted)}
+.fbline{font-size:.95rem;padding:8px 12px;border-radius:8px}
 .fbline.good{background:var(--ok-soft);color:var(--ok)}
 .fbline.bad{background:var(--bad-soft);color:var(--bad)}
 
 /* task card */
 .task-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px}
 .tag{font-size:.75rem;border:1px solid var(--patina);color:var(--patina);border-radius:999px;padding:1px 10px;white-space:nowrap}
-.done-tag{font-size:.8rem;color:var(--bronze);font-weight:700}
-details summary{cursor:pointer;color:var(--patina);font-weight:500}
-details ul{margin:8px 0 0;padding-left:1.3em;color:var(--muted)}
-.step{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
-.step.locked{opacity:.4;pointer-events:none}
-.step-q{font-weight:700}
+.card.mine{border:2px solid var(--patina)}
+.assign{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.assign .opt b{display:block;font-size:.8rem;color:var(--patina)}
+.assign .opt.done b::after{content:"　✓ 已破解";color:var(--bronze)}
+details.more{display:grid;gap:16px}
+details.more>summary{cursor:pointer;font-weight:700;color:var(--patina);padding:12px 16px;border:1.5px dashed var(--patina);border-radius:var(--r)}
+details.more[open]>summary{margin-bottom:16px}
+details.more>.card+.card{margin-top:16px}
+.hint{font-size:.92rem;color:var(--muted)}
+.hint::before{content:"想一想：";color:var(--patina);font-weight:700}
 .sel-box{background:var(--patina-soft);border:1px solid var(--patina);border-radius:var(--r);padding:12px 16px;display:grid;gap:4px}
 .sel-box .lbl{color:var(--patina)}
+.step{display:grid;gap:10px}
+.step-q{font-weight:700}
 
 /* matcher */
 .match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .match .col{display:grid;gap:8px;align-content:start;min-width:0}
-.mt{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 12px;text-align:left;cursor:pointer;min-height:44px}
-.mt.wen{font-family:var(--f-display);font-size:1.08rem}
+.mt{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 12px;text-align:left;cursor:pointer;min-height:48px}
+.mt.wen{font-family:var(--f-display);font-size:1.12rem}
 .mt.sel{border-color:var(--patina);background:var(--patina-soft)}
 .mt.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
 .mt.shake{animation:shake .35s;border-color:var(--bad)}
@@ -118,19 +128,19 @@ details ul{margin:8px 0 0;padding-left:1.3em;color:var(--muted)}
 
 /* sorter */
 .pool{display:grid;gap:8px}
-.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.bin{border:2px dashed var(--line);border-radius:var(--r);padding:10px;display:grid;gap:6px;align-content:start;cursor:pointer;background:var(--sunk);text-align:left;min-height:96px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.bin{border:2px dashed var(--line);border-radius:var(--r);padding:10px;display:grid;gap:6px;align-content:start;cursor:pointer;background:var(--sunk);text-align:left;min-height:90px}
 .bin:hover,.bin.ready{border-color:var(--patina)}
-.bin h4{margin:0;font-size:.95rem}
-.bin small{color:var(--muted);font-size:.78rem;line-height:1.4}
+.bin h4{margin:0;font-size:1rem}
+.bin small{color:var(--muted);font-size:.82rem;line-height:1.4}
 .bin .placed{font-family:var(--f-display);font-size:.95rem;background:var(--ok-soft);border-radius:6px;padding:4px 8px;line-height:1.5}
 
 /* timeline / report */
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;counter-reset:f}
-.flow div{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:4px;background:var(--surface);position:relative}
+.flow div{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:4px;background:var(--surface)}
 .flow div::before{counter-increment:f;content:counter(f);font-family:var(--f-mono);font-size:.75rem;color:var(--bronze)}
 .flow h4{margin:0;font-family:var(--f-display);font-size:1.15rem}
-.flow p{font-size:.9rem;color:var(--muted)}
+.flow p{font-size:.92rem;color:var(--muted)}
 .flow strong{color:var(--ink)}
 .seal{justify-self:start;font-family:var(--f-display);font-weight:700;font-size:2rem;color:var(--seal);border:4px solid var(--seal);border-radius:10px;padding:2px 16px;transform:rotate(-8deg);letter-spacing:.2em}
 .seal.stamp{animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
@@ -141,7 +151,6 @@ pre.report{white-space:pre-wrap;font-family:var(--f-body);font-size:.9rem;backgr
 .tl .n{font-family:var(--f-mono);font-size:1.8rem;font-variant-numeric:tabular-nums}
 .bar{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--bronze);transition:width .3s}
-.ev{display:grid;gap:8px}
 .ev .opt em{font-style:normal;font-size:.72rem;border-radius:4px;padding:0 6px;margin-right:8px;border:1px solid currentColor}
 .ev .k-text{color:var(--patina)} .ev .k-hist{color:var(--bronze)} .ev .k-guess{color:var(--seal)}
 .challenge{font-family:var(--f-display);font-size:1.35rem;padding:14px 18px;border:2px solid var(--seal);color:var(--seal);border-radius:var(--r);text-align:center}
@@ -176,114 +185,93 @@ pre.report{white-space:pre-wrap;font-family:var(--f-body);font-size:.9rem;backgr
 /* ---------- data ---------- */
 const STAGES=[
  {id:'case',n:'01',name:'案件發生',min:5},
- {id:'clues',n:'02',name:'偵探蒐證',min:10},
+ {id:'clues',n:'02',name:'偵探蒐證',min:8},
  {id:'reason',n:'03',name:'真相推理',min:10},
  {id:'exit',n:'04',name:'情緒解碼',min:5},
  {id:'report',n:'結案',name:'偵探報告',min:0}
 ];
-const EMOTIONS=['害怕','憤怒','委屈','焦慮','不甘心','震驚','失落','無奈','不服氣','擔憂','屈辱','冷靜'];
+const CN='一二三四五';
+const EMOTIONS=['害怕','生氣','委屈','緊張','不甘心','難過','傻眼','不服氣','擔心','冷靜'];
 const CHOICES=[
- {t:'衝進宮殿，當面痛罵秦王',fb:'情緒得到宣洩，但君臣地位懸殊，秦王可能當場治罪。問題沒有解決，處境反而更危險。',ok:false},
- {t:'默默收拾行李，離開秦國',fb:'避開衝突，卻也放棄了為自己與其他客卿發聲的機會。多年努力就此中斷。',ok:false},
- {t:'冷靜下來，寫一封奏書說服秦王',fb:'這正是李斯的選擇。《史記．李斯列傳》記載，李斯上書後，秦王廢除逐客令，恢復了他的官職。',ok:true}
+ {t:'衝進宮殿，當面罵秦王',fb:'氣是出了，但秦王是老闆，地位比你高很多。他可能當場處罰你，問題也沒解決。',ok:false},
+ {t:'默默收拾行李，離開秦國',fb:'沒有衝突，但也放棄了替自己說話的機會，這幾年的努力就白費了。',ok:false},
+ {t:'先冷靜，寫一封信說服秦王',fb:'這就是李斯的選擇！《史記》記載：秦王看完信後，取消了逐客令，還讓李斯恢復原本的官職。',ok:true}
 ];
 const TASKS=[
- {id:1,title:'李斯面臨什麼危機？',sel:'自我覺察',
-  clue:'臣聞吏議逐客，竊以為過矣。',
-  guide:['「逐客」對李斯而言只是失去工作嗎？','他來自楚國，在秦國任職，可能遭遇哪些影響？','如果你投入多年的努力突然遭到否定，你會在意什麼？'],
-  steps:[{type:'multi',q:'勾選李斯「可能」面臨的危機（有兩個是陷阱）',options:[
-    {t:'失去官職與俸祿',ok:1},{t:'仕途受阻，抱負無法施展',ok:1},{t:'被迫離開秦國，重新尋找出路',ok:1},{t:'多年努力只因出身就被否定',ok:1},
-    {t:'秦王會因此更加重用他',ok:0,why:'逐客令針對所有客卿，對李斯不利。'},
-    {t:'他回到楚國一定能當上宰相',ok:0,why:'文本與史料都沒有這樣的依據，這是缺乏證據的想像。'}]}],
-  insight:'一件事情引起的情緒，往往和個人重視的價值、目標與需求有關。李斯在意的不只是工作，還有能力是否被認可。'},
- {id:2,title:'他可能產生哪些情緒？',sel:'自我覺察',
-  clue:'臣聞吏議逐客，竊以為過矣。',
-  guide:['「竊以為過矣」表達了什麼判斷與立場？','李斯可能同時具有哪些不同情緒？','為什麼一個人即使害怕，也可能表現得很冷靜？'],
-  steps:[
-   {type:'single',q:'「竊以為過矣」的意思最接近哪一個？',options:[
-    {t:'我私下認為，這樣做是錯的。',ok:1,fb:'正確。「竊」是謙詞，「過」是錯誤。李斯表達了明確的反對立場。'},
-    {t:'我偷偷覺得很難過。',ok:0,fb:'「竊」在這裡不是「偷偷」的心情，而是表示謙虛的說法；「過」也不是「難過」。'},
-    {t:'我認為官吏的議論太多了。',ok:0,fb:'「過」不是「過多」，而是「過錯」。'}]},
-   {type:'match',q:'把「情緒」和它背後的「需求」配對',wen:false,pairs:[
-    ['害怕：擔心前途與處境','安全感'],['憤怒：認為政策不合理','公平與尊重'],['焦慮：對未知結果不安','確定感'],['不甘心：不願努力被否定','肯定與機會']]}],
-  insight:'情緒可以並存。一個人可能同時害怕、憤怒、焦慮，卻仍選擇有計畫地處理問題。情緒本身沒有對錯，重要的是如何理解它、回應它。'},
- {id:3,title:'為什麼不直接責罵秦王？',sel:'自我管理．人際技巧',
-  clue:'臣聞吏議逐客，竊以為過矣。',
-  guide:['李斯為何選擇「竊以為」這種委婉的表達？','他與秦王的權力關係是否對等？','如果開頭直接指責秦王，可能有什麼後果？'],
-  steps:[
-   {type:'single',q:'如果你是李斯，奏書的第一句要怎麼寫？',wen:true,options:[
-    {t:'大王聽信讒言，昏庸至極！',ok:0,fb:'直接指責君王，秦王很可能還沒讀完就勃然大怒，後面的道理再好也沒機會被聽見。'},
-    {t:'臣是楚人，懇請大王網開一面，讓臣留下。',ok:0,fb:'只談自己的委屈。秦王在意的是秦國，不一定在意一位楚人的去留。'},
-    {t:'臣聞吏議逐客，竊以為過矣。',ok:1,fb:'高明！李斯把錯誤歸於「吏議」（官吏的建議），而不是直指秦王，再用「竊以為」委婉表達。秦王保住面子，才願意繼續讀下去。'}]},
-   {type:'single',q:'李斯說話冷靜克制，代表他沒有情緒嗎？',options:[
-    {t:'是，他很冷靜，所以沒有情緒。',ok:0,fb:'冷靜是「表達方式」，不等於「沒有感受」。'},
-    {t:'不是，他有情緒，但選擇了合適的表達方式。',ok:1,fb:'沒錯。我可以對一件事非常生氣，但不一定要用傷害彼此的方式表達。'}]}],
-  insight:'我可以對一件事情非常生氣，但不一定要用傷害彼此的方式表達。不過理性表達不保證對方一定接受，必要時仍可尋求支持、表達界線或採取其他行動。'},
- {id:4,title:'他採取了什麼策略？',sel:'人際關係技巧',
-  clue:'泰山不讓土壤，故能成其大；河海不擇細流，故能就其深。',
-  guide:['李斯為什麼先舉秦國歷代君主任用客卿的例子？','他為什麼談秦王喜愛的珍寶、音樂及美人？','泰山與河海的比喻，想傳達什麼？'],
-  steps:[
-   {type:'sort',q:'選一張課文句子卡，再點它所屬的說服策略',bins:[
-     {n:'歷史舉例',d:'用秦國過去的成功經驗說話'},{n:'對比論證',d:'指出政策前後矛盾'},
-     {n:'譬喻說理',d:'用自然景物比喻道理'},{n:'利害分析',d:'說明對秦國的不利後果'}],
+ {id:1,title:'李斯遇到什麼危機？',sel:'自我覺察',
+  clue:'臣聞吏議逐客',bh:'我聽說官員們正在討論，要把外國來的人才趕走。',
+  hint:'李斯是楚國人，在秦國當官。被趕走的話，他會失去什麼？',
+  step:{type:'multi',q:'勾選李斯可能會失去的東西（有一個是陷阱）',options:[
+    {t:'工作和收入',ok:1},{t:'在秦國的發展機會',ok:1},{t:'努力多年的成果',ok:1},
+    {t:'秦王會因此幫他升官',ok:0,why:'逐客令是要趕走他，不可能幫他升官。'}]},
+  insight:'事情讓我們有情緒，通常是因為碰到了我們在乎的東西。李斯在乎的不只是工作，還有自己的努力有沒有被看見。'},
+ {id:2,title:'他心裡可能有什麼感受？',sel:'自我覺察',
+  clue:'竊以為過矣',bh:'我私下認為，這樣做是錯的。',
+  hint:'每一種情緒背後，都有一個「想要」。',
+  step:{type:'match',q:'把「情緒」和它背後「真正想要的東西」配對',pairs:[
+    ['害怕：怕以後沒有出路','安全感'],['生氣：覺得這樣很不公平','被公平對待'],['不甘心：努力被一筆抹掉','努力被看見']]},
+  insight:'一個人可以同時害怕、生氣、不甘心。情緒沒有對錯，重要的是怎麼面對它。'},
+ {id:3,title:'為什麼不直接罵秦王？',sel:'自我管理．溝通技巧',
+  clue:'臣聞吏議逐客，竊以為過矣。',bh:'我聽說官員提議要趕走外來的人，我私下認為這是錯的。',
+  hint:'對方是老闆，你希望他聽完你的話，還是一開口就被趕出去？',
+  step:{type:'single',q:'如果你是李斯，信的第一句要怎麼寫？',options:[
+    {t:'大王，你昏庸又糊塗！',ok:0,fb:'一開口就罵人，秦王可能直接把信丟掉，後面寫得再好也沒用。'},
+    {t:'大王，拜託讓我留下來，我很可憐。',ok:0,fb:'只講自己的委屈。秦王在乎的是秦國，不一定在乎你可不可憐。'},
+    {t:'臣聞吏議逐客，竊以為過矣。',ok:1,fb:'答對了！李斯說錯的是「官員的提議」，沒有直接說秦王錯，語氣也很客氣。秦王有面子，才願意繼續看下去。'}]},
+  insight:'我可以很生氣，但不一定要用傷害彼此的方式表達。冷靜說話，不代表沒有情緒。'},
+ {id:4,title:'他用了什麼方法說服秦王？',sel:'溝通技巧',
+  clue:'泰山不讓土壤，故能成其大',bh:'泰山不拒絕小土塊，所以能那麼高大。',
+  hint:'看白話翻譯，想想每一句是在「講過去」、「找矛盾」，還是「講後果」。',
+  step:{type:'sort',q:'先點一張句子卡，再點它屬於哪一種方法',bins:[
+     {n:'舉過去的例子',d:'秦國以前用外來人才很成功'},{n:'找出矛盾',d:'外國的寶物要，外國的人卻不要'},{n:'說明後果',d:'趕走人才，對秦國不利'}],
     items:[
-     {t:'昔繆公求士，西取由余於戎，東得百里奚於宛。',b:0},
-     {t:'孝公用商鞅之法，移風易俗，民以殷盛，國以富彊。',b:0},
-     {t:'夫物不產於秦，可寶者多；士不產於秦，而願忠者眾。',b:1},
-     {t:'所重者在乎色樂珠玉，而所輕者在乎人民也。',b:1},
-     {t:'泰山不讓土壤，故能成其大。',b:2},
-     {t:'河海不擇細流，故能就其深。',b:2},
-     {t:'使天下之士退而不敢西向，裹足不入秦。',b:3},
-     {t:'此所謂「藉寇兵而齎盜糧」者也。',b:3}]},
-   {type:'single',q:'李斯真正想讓秦王關注的是什麼？',options:[
-    {t:'李斯個人的委屈',ok:0,fb:'全文幾乎沒有提到李斯自己的處境。'},
-    {t:'秦國的利益與安危',ok:1,fb:'正是如此。他從「秦王在乎什麼」出發，讓勸說更有力量。'}]}],
-  insight:'有效溝通不只是堅持自己的意見，還需要理解對方重視什麼，再提出理由與證據。'},
- {id:5,title:'他希望秦王理解什麼？',sel:'負責任的決策',
-  clue:'今逐客以資敵國，損民以益讎，內自虛而外樹怨於諸侯，求國無危，不可得也。',
-  guide:['如果秦國將人才全部趕走，其他國家可能得到什麼好處？','李斯如何把個人的危機轉化成國家的問題？','一項決策除了眼前結果，還應該考慮哪些長遠影響？'],
-  steps:[
-   {type:'match',q:'破解密碼：把文言句和白話意思配對',wen:true,pairs:[
-    ['逐客以資敵國','趕走客卿，等於把人才送給敵國'],['損民以益讎','減少自己的人口，讓仇敵得利'],
-    ['內自虛','國內人才變得空虛'],['外樹怨於諸侯','對外與各國諸侯結下怨恨'],['求國無危，不可得也','想要國家沒有危險，是做不到的']]},
-   {type:'multi',q:'如果秦王執行逐客令，會影響到誰？（全部勾選才算看清全局）',options:[
-    {t:'被驅逐的客卿',ok:1},{t:'秦國的百姓與國力',ok:1},{t:'得到人才的敵國',ok:1},{t:'秦王統一天下的目標',ok:1}]}],
-  insight:'決定之前不只問「我想不想做」，也要問「這樣做會影響誰？會造成什麼後果？」'}
+     {t:'孝公用商鞅之法，民以殷盛，國以富彊。',w:'秦孝公用了商鞅（衛國人）的方法，人民富足，國家強大。',b:0},
+     {t:'所重者在乎色樂珠玉，而所輕者在乎人民也。',w:'大王看重的是美女、音樂和珠寶，卻看輕人才。',b:1},
+     {t:'使天下之士退而不敢西向，裹足不入秦。',w:'讓天下的人才都不敢往西走，不肯進入秦國。',b:2}]},
+  insight:'好的溝通不只是說自己想說的，而是先想「對方在乎什麼」，再說給他聽。'},
+ {id:5,title:'他希望秦王想清楚什麼？',sel:'負責任的決策',
+  clue:'今逐客以資敵國……求國無危，不可得也。',bh:'現在把人才趕走，等於拿去幫助敵國……想要國家沒有危險，是不可能的。',
+  hint:'人才被趕走之後，會跑去哪裡？',
+  step:{type:'match',q:'破解密碼：把文言和白話配對',wen:true,pairs:[
+    ['逐客以資敵國','把人才趕走，等於送給敵國'],['內自虛','秦國自己變空、變弱'],['求國無危，不可得也','想要國家安全，不可能']]},
+  insight:'做決定之前，不只問「我想不想做」，也要問「這樣做會影響誰？會有什麼後果？」'}
 ];
-const CHALLENGES=['你的證據在課文哪一句？','有沒有其他的解讀方式？','這是文本事實，還是你們的推論？','如果你是秦王，會被這段話說服嗎？為什麼？','李斯會不會有沒說出口的動機？','換成宗室大臣的立場，會怎麼反駁？','這個推論放到現代生活，會是什麼情境？'];
-const STANCES=['偏向同理：理解被逐者的處境','偏向政治利益與個人處境','兩種因素可能同時存在'];
+const CHALLENGES=['你們的證據是課文哪一句？','如果你是秦王，你會被說服嗎？','這是課文寫的，還是你們猜的？','換成學校、打工或實習，會是什麼情況？','有沒有別組的看法跟你們不一樣？'];
+const STANCES=['他能體會被趕走的人的感受','他想保住官位，也為了秦國利益','兩種原因都有'];
 const EVIDENCE=[
- {k:'text',kl:'文本可證',t:'「士不產於秦，而願忠者眾」：肯定外來者的忠誠與價值'},
- {k:'text',kl:'文本可證',t:'「王者不卻眾庶，故能明其德」：主張君王應包容眾人'},
- {k:'text',kl:'文本可證',t:'全文論點都落在秦國的利害與安危'},
- {k:'hist',kl:'史料',t:'《史記》：「李斯議亦在逐中」，李斯本人也在被逐名單裡'},
- {k:'guess',kl:'推測',t:'李斯內心其實很同情其他客卿（文本未明說）'}
+ {k:'text',kl:'課文寫的',t:'「士不產於秦，而願忠者眾」：不是秦國人，也很多人願意效忠秦國'},
+ {k:'hist',kl:'史書記載',t:'李斯自己也在被趕走的名單裡（《史記》）'},
+ {k:'guess',kl:'我們猜的',t:'李斯心裡很同情其他被趕走的人（課文沒有直接寫）'}
 ];
-const EXITQ=['當我受到誤解或不公平對待時，第一個可能出現的情緒是……','如果我想讓對方理解自己，我可以先……','讀完李斯的故事，我想提醒自己……'];
+const EXITQ=[
+ {q:'當我被誤會或被不公平對待時，我第一個感覺是……',chips:['生氣','委屈','難過','緊張','不服氣','想放棄']},
+ {q:'如果我想讓對方聽懂我，我可以先……',chips:['深呼吸，冷靜一下','聽聽對方怎麼說','用「我覺得……」說出感受','想想對方在乎什麼','找信任的人幫忙']},
+ {q:'讀完李斯的故事，我想提醒自己……',chips:['生氣時先停一下再開口','有情緒很正常，重點是怎麼說','說話前先想想對方的立場']}
+];
 
 /* ---------- state ---------- */
-const KEY='lisi-detective-v1';
-function fresh(){return{stage:'case',group:'',emos:[],emoCustom:'',choice:null,choiceNote:'',
-  t:{},notes:{},present:1,debate:{stance:null,ev:[],text:''},tally:[0,0,0],exit:['','',''],sealed:false};}
+const KEY='lisi-detective-v2';
+function fresh(){return{stage:'case',group:'',mine:null,emos:[],emoCustom:'',choice:null,
+  t:{},notes:{},present:null,debate:{stance:null,ev:[],text:''},tally:[0,0,0],exit:['','',''],sealed:false};}
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-function ts(id){if(!S.t[id])S.t[id]={steps:{}};return S.t[id];}
-function st(id,i){const T=ts(id);if(!T.steps[i])T.steps[i]={};return T.steps[i];}
-function taskDone(id){const task=TASKS.find(x=>x.id===id);return task.steps.every((_,i)=>st(id,i).solved);}
+function st(id){if(!S.t[id])S.t[id]={};return S.t[id];}
+function taskDone(id){return !!(S.t[id]&&S.t[id].solved);}
 function doneCount(){return TASKS.filter(t=>taskDone(t.id)).length;}
+function findTask(id){return TASKS.find(t=>t.id===id);}
 
-/* shuffled orders, fixed per page load */
 const order={};
-function shuffled(n,seed){const a=[...Array(n).keys()];let s=seed;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-TASKS.forEach(t=>t.steps.forEach((s,i)=>{const n=(s.pairs||s.items||s.options||[]).length;order[t.id+'-'+i]=shuffled(n,t.id*31+i*7+Math.floor(Math.random()*1000));}));
+TASKS.forEach(t=>{const n=(t.step.pairs||t.step.items||t.step.options).length;const a=[...Array(n).keys()];
+ for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ if(n>1&&a.every((v,i)=>v===i))a.push(a.shift());order[t.id]=a;});
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,1800);}
 
 /* ---------- header ---------- */
-function renderSlips(){const n=doneCount();$('#slips').innerHTML=TASKS.map(t=>`<i class="slip${taskDone(t.id)?' on':''}" title="線索 ${t.id}"></i>`).join('')+`<span>線索 ${n}/5</span>`;}
+function renderSlips(){$('#slips').innerHTML=TASKS.map(t=>`<i class="slip${taskDone(t.id)?' on':''}${S.mine===t.id?' mine':''}" title="線索 ${t.id}${S.mine===t.id?'（本組任務）':''}"></i>`).join('')+`<span>線索 ${doneCount()}/5</span>`;}
 function renderTabs(){$('#tabs').innerHTML=STAGES.map(s=>`<button class="tab" role="tab" type="button" data-stage="${s.id}" aria-selected="${S.stage===s.id}"><b>${s.n}</b>${s.name}</button>`).join('');}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(b)go(b.dataset.stage);});
 function go(id){S.stage=id;save();renderTabs();render();timerFor(id);window.scrollTo({top:0});}
@@ -303,143 +291,133 @@ function head(eb,h,p){return `<div class="stage-head"><span class="eyebrow">${eb
 function nextBtn(id,label){return `<div class="row"><button class="btn" type="button" data-go="${id}">${label} →</button></div>`;}
 
 function renderCase(){
- const c=S.choice;
- return head('第一階段｜5 分鐘','案件發生：逐客令下達','把教室想像成秦國朝廷。你們不是高三學生，而是來到秦國工作的外來人才。')+
- `<section class="card"><label class="lbl" for="grp">偵探小組名稱</label><input class="field" id="grp" maxlength="20" placeholder="例如：第三組．咸陽分局" value="${esc(S.group)}"></section>
+ const c=S.choice,cnt=S.emos.length+(S.emoCustom.trim()?1:0);
+ return head('第一階段｜5 分鐘','案件發生：逐客令下達','想像一下：你們不是高三學生，而是來秦國工作的外國人才。')+
+ `<section class="card"><label class="lbl" for="grp">偵探小組名稱</label><input class="field" id="grp" maxlength="20" placeholder="例如：第三組" value="${esc(S.group)}"></section>
  <section class="card"><div class="narr">
-  <p>你們離開家鄉來到秦國，有些人已經努力多年，甚至為國家立下不少功勞。</p>
-  <p>結果有一天，秦王突然宣布：「凡是其他國家來的人，全部離開秦國！」</p>
-  <p>沒有績效考核，也不管你做過什麼貢獻，只因為你不是秦國人，就必須離開。</p>
-  <p>現在，如果你是李斯，你會怎麼想？</p></div></section>
- <section class="card"><h3>證物一：第一時間的三個情緒</h3><p>選出你認為李斯最可能出現的三個情緒，也可以自己寫一個。</p>
+  <p>你離開家鄉到秦國工作，認真做了好幾年，也立過功勞。</p>
+  <p>有一天，秦王突然宣布：「所有外國來的人，全部離開秦國！」</p>
+  <p>不看你的表現，也不管你做過什麼，只因為你不是秦國人，就得走。</p>
+  <p>這就像你在實習或打工的地方表現很好，老闆卻突然說：「外縣市來的，明天都不用來了。」</p>
+  <p>如果你是李斯，你會有什麼感覺？</p></div></section>
+ <section class="card"><h3>證物一：選出三個情緒</h3><p>點選你覺得李斯最可能出現的三個情緒，也可以自己寫一個。</p>
   <div class="row" id="emos">${EMOTIONS.map(e=>`<button type="button" class="chip" data-emo="${e}" aria-pressed="${S.emos.includes(e)}">${e}</button>`).join('')}</div>
-  <div class="row"><input class="field" id="emoc" style="max-width:240px" maxlength="8" placeholder="其他情緒詞" value="${esc(S.emoCustom)}"><span class="lbl" id="emocount">已選 ${S.emos.length + (S.emoCustom.trim()?1:0)}/3</span></div></section>
- <section class="card"><h3>證物二：有了這些情緒之後，你會怎麼做？</h3>
-  <div class="opts" id="choices">${CHOICES.map((x,i)=>`<button type="button" class="opt${c===i?(x.ok?' good':' bad'):''}" data-ch="${i}">${x.t}${c===i?`<span class="fb">${x.fb}</span>`:''}</button>`).join('')}</div>
-  <div class="note"><strong>偵探守則：</strong>這裡的情緒是根據情境推測，不代表史料明確記載了李斯當時的心理。請分清楚「歷史事實」和「合理推論」。</div></section>`+
+  <div class="row"><input class="field" id="emoc" style="max-width:220px" maxlength="8" placeholder="其他情緒" value="${esc(S.emoCustom)}"><span class="lbl" id="emocount">已選 ${cnt}/3</span></div></section>
+ <section class="card"><h3>證物二：有這些情緒之後，你會怎麼做？</h3>
+  <div class="opts">${CHOICES.map((x,i)=>`<button type="button" class="opt${c===i?(x.ok?' good':' bad'):''}" data-ch="${i}">${x.t}${c===i?`<span class="fb">${x.fb}</span>`:''}</button>`).join('')}</div>
+  <div class="note"><strong>偵探守則：</strong>李斯當時的心情是我們「推測」的，史書沒有寫。要分清楚「真的發生過的事」和「我們的猜測」。</div></section>`+
  nextBtn('clues','進入蒐證');
 }
 
-function stepHTML(task,i){
- const s=task.steps[i],x=st(task.id,i),o=order[task.id+'-'+i],locked=i>0&&!st(task.id,i-1).solved;
- let h=`<div class="step${locked?' locked':''}" data-task="${task.id}" data-step="${i}"><p class="step-q">${s.q}</p>`;
+function stepHTML(task){
+ const s=task.step,x=st(task.id),o=order[task.id];
+ let h=`<div class="step" data-task="${task.id}"><p class="step-q">${s.q}</p>`;
  if(s.type==='single'){
   h+=`<div class="opts">${o.map(k=>{const op=s.options[k];const picked=(x.picked||[]).includes(k);
-   return `<button type="button" class="opt${s.wen?' wen':''}${picked?(op.ok?' good':' bad'):''}" data-act="single" data-k="${k}">${op.t}${picked?`<span class="fb">${op.fb}</span>`:''}</button>`;}).join('')}</div>`;
+   return `<button type="button" class="opt${picked?(op.ok?' good':' bad'):''}" data-act="single" data-k="${k}">${op.t}${picked?`<span class="fb">${op.fb}</span>`:''}</button>`;}).join('')}</div>`;
  }
  if(s.type==='multi'){
   const sel=x.sel||[];
-  h+=`<div class="opts">${o.map(k=>{const op=s.options[k];const on=sel.includes(k);let cls=on?' sel':'';let fb='';
-   if(x.checked){if(on&&op.ok)cls=' good';else if(on&&!op.ok){cls=' bad';fb=op.why||'';}else if(!on&&op.ok&&x.solved===false)fb='';}
+  h+=`<div class="opts">${o.map(k=>{const op=s.options[k];const on=sel.includes(k);let cls=on?' sel':'',fb='';
+   if(x.checked&&on){cls=op.ok?' good':' bad';if(!op.ok)fb=op.why;}
    return `<button type="button" class="opt${cls}" data-act="multi" data-k="${k}" aria-pressed="${on}">${on?'☑':'☐'}　${op.t}${fb?`<span class="fb">${fb}</span>`:''}</button>`;}).join('')}</div>`;
-  if(!x.solved)h+=`<div class="row"><button type="button" class="btn" data-act="check">送出判斷</button></div>`;
-  if(x.checked)h+=`<p class="fbline ${x.solved?'good':'bad'}">${x.solved?'推理正確，線索到手！':x.msg}</p>`;
+  if(!x.solved)h+=`<div class="row"><button type="button" class="btn" data-act="check">送出答案</button></div>`;
+  if(x.checked&&!x.solved)h+=`<p class="fbline bad">${x.msg}</p>`;
  }
  if(s.type==='match'){
   const m=x.m||[];
   h+=`<div class="match"><div class="col">${s.pairs.map((p,k)=>`<button type="button" class="mt${s.wen?' wen':''}${m.includes(k)?' done':''}${x.a===k?' sel':''}" data-act="ma" data-k="${k}"${m.includes(k)?' disabled':''}>${p[0]}</button>`).join('')}</div>
-   <div class="col">${o.map(k=>`<button type="button" class="mt${m.includes(k)?' done':''}" data-act="mb" data-k="${k}"${m.includes(k)?' disabled':''}>${s.pairs[k][1]}</button>`).join('')}</div></div>`;
-  h+=`<p class="lbl">先點左邊，再點右邊。已配對 ${m.length}/${s.pairs.length}</p>`;
+   <div class="col">${o.map(k=>`<button type="button" class="mt${m.includes(k)?' done':''}" data-act="mb" data-k="${k}"${m.includes(k)?' disabled':''}>${s.pairs[k][1]}</button>`).join('')}</div></div>
+   <p class="lbl">先點左邊，再點右邊。已配對 ${m.length}/${s.pairs.length}</p>`;
  }
  if(s.type==='sort'){
-  const placed=x.p||{};
-  const pool=o.filter(k=>placed[k]===undefined);
-  h+=pool.length?`<div class="pool">${pool.map(k=>`<button type="button" class="opt wen${x.sel===k?' sel':''}" data-act="pick" data-k="${k}">${s.items[k].t}</button>`).join('')}</div>`:'';
-  h+=`<div class="bins">${s.bins.map((b,bi)=>`<button type="button" class="bin${x.sel!==undefined&&x.sel!==null?' ready':''}" data-act="drop" data-b="${bi}"><h4>${b.n}</h4><small>${b.d}</small>${Object.keys(placed).filter(k=>placed[k]===bi).map(k=>`<span class="placed">${s.items[k].t}</span>`).join('')}</button>`).join('')}</div>`;
+  const placed=x.p||{},pool=o.filter(k=>placed[k]===undefined),has=x.sel!==undefined&&x.sel!==null;
+  if(pool.length)h+=`<div class="pool">${pool.map(k=>`<button type="button" class="opt wen${x.sel===k?' sel':''}" data-act="pick" data-k="${k}">${s.items[k].t}<span class="sub">白話：${s.items[k].w}</span></button>`).join('')}</div>`;
+  h+=`<div class="bins">${s.bins.map((b,bi)=>`<button type="button" class="bin${has?' ready':''}" data-act="drop" data-b="${bi}"><h4>${b.n}</h4><small>${b.d}</small>${Object.keys(placed).filter(k=>placed[k]===bi).map(k=>`<span class="placed">${s.items[k].t}</span>`).join('')}</button>`).join('')}</div>`;
   if(x.msg)h+=`<p class="fbline bad">${x.msg}</p>`;
  }
- return h+'</div>';
-}
-function stepsHTML(task){
- let h=task.steps.map((_,i)=>stepHTML(task,i)).join('');
- if(taskDone(task.id))h+=`<div class="sel-box"><span class="lbl">SEL 連結｜${task.sel}</span><p>${task.insight}</p></div>`;
+ h+='</div>';
+ if(x.solved)h+=`<p class="fbline good">破解成功，取得線索 ${task.id}！</p><div class="sel-box"><span class="lbl">SEL 連結｜${task.sel}</span><p>${task.insight}</p></div>`;
  return h;
 }
-function taskCard(task){
- return `<section class="card" id="task-${task.id}"><div class="task-top"><h3>任務${'一二三四五'[task.id-1]}｜${task.title}</h3><span class="tag">${task.sel}</span></div>
-  <div class="quote"><small>文本線索 0${task.id}</small>${task.clue}</div>
-  <details><summary>引導問題</summary><ul>${task.guide.map(g=>`<li>${g}</li>`).join('')}</ul></details>
-  <div id="steps-${task.id}">${stepsHTML(task)}</div>
-  <label class="lbl" for="note-${task.id}">小組推理紀錄：文本證據 → 合理推論 → 生活應用</label>
-  <textarea class="field" id="note-${task.id}" data-note="${task.id}" placeholder="我們找到的證據是……所以推論……在生活中……">${esc(S.notes[task.id]||'')}</textarea></section>`;
+function taskCard(task,mine){
+ return `<section class="card${mine?' mine':''}" id="task-${task.id}"><div class="task-top"><h3>任務${CN[task.id-1]}｜${task.title}</h3><span class="tag">${mine?'本組任務':task.sel}</span></div>
+  <div class="quote"><small>文本線索 0${task.id}</small>${task.clue}<span class="bh"><b>白話</b>${task.bh}</span></div>
+  <p class="hint">${task.hint}</p>
+  <div id="steps-${task.id}">${stepHTML(task)}</div>
+  <label class="lbl" for="note-${task.id}">一句話推理：我們覺得李斯……，因為課文說……</label>
+  <input class="field" id="note-${task.id}" data-note="${task.id}" placeholder="我們覺得李斯很生氣，因為課文說「竊以為過矣」" value="${esc(S.notes[task.id]||'')}"></section>`;
 }
 function renderClues(){
- return head('第二階段｜10 分鐘','偵探蒐證：尋找五大線索','每完成一個任務，就取得一片竹簡線索。分工建議：文本蒐證員、情緒分析員、論證分析員、發言員；五到六人可加紀錄員與反方質疑員。')+
- TASKS.map(taskCard).join('')+nextBtn('reason','前往真相推理');
+ let h=head('第二階段｜8 分鐘','偵探蒐證：每組破解一個任務','每組只要完成老師分配的一個任務。做完還有時間，可以挑戰其他任務。')+
+ `<section class="card"><h3>本組負責的任務</h3><div class="assign">${TASKS.map(t=>`<button type="button" class="opt${S.mine===t.id?' sel':''}${taskDone(t.id)?' done':''}" data-mine="${t.id}"><b>任務${CN[t.id-1]}</b>${t.title}</button>`).join('')}</div></section>`;
+ if(!S.mine)return h+`<p class="note">先點上面的按鈕，選出老師分配給你們的任務。</p>`;
+ const others=TASKS.filter(t=>t.id!==S.mine);
+ h+=taskCard(findTask(S.mine),true);
+ h+=`<details class="more"><summary>還有時間？挑戰其他任務（${others.filter(t=>taskDone(t.id)).length}/4）</summary>${others.map(t=>taskCard(t,false)).join('')}</details>`;
+ return h+nextBtn('reason','前往真相推理');
 }
 
 function renderReason(){
- const d=S.debate,total=S.tally.reduce((a,b)=>a+b,0);
- return head('第三階段｜10 分鐘','真相推理：李斯為何這樣做？','偵探發表會。每組選出最有價值的一項推論，發言 60 到 90 秒。')+
- `<section class="card"><h3>發表準備卡</h3>
-  <div class="row" id="presentPick">${TASKS.map(t=>`<button type="button" class="chip" data-pres="${t.id}" aria-pressed="${S.present===t.id}">任務${'一二三四五'[t.id-1]}</button>`).join('')}</div>
-  <div class="quote"><small>我們找到的課文線索</small>${TASKS[S.present-1].clue}</div>
+ const d=S.debate,total=S.tally.reduce((a,b)=>a+b,0),pid=S.present||S.mine||1,pt=findTask(pid);
+ return head('第三階段｜10 分鐘','真相推理：偵探發表會','每組上台 60 秒，分享你們破解的任務。')+
+ `<section class="card"><h3>發表小抄</h3>
+  <div class="row">${TASKS.map(t=>`<button type="button" class="chip sm" data-pres="${t.id}" aria-pressed="${pid===t.id}">任務${CN[t.id-1]}</button>`).join('')}</div>
+  <div class="quote"><small>我們找到的線索</small>${pt.clue}<span class="bh"><b>白話</b>${pt.bh}</span></div>
+  <p>照著這三句說就可以了：</p>
   <ol style="margin:0;padding-left:1.3em;display:grid;gap:4px">
-   <li>我們找到的課文線索是什麼？</li><li>我們推測李斯的想法或情緒是什麼？</li><li>我們為什麼這樣推論？</li><li>這可以帶給現代人什麼提醒？</li></ol>
-  ${S.notes[S.present]?`<div class="note"><strong>你們在蒐證時的紀錄：</strong>${esc(S.notes[S.present])}</div>`:''}
-  <div class="row"><span class="tdisp" id="pdisp" style="font-size:1.6rem">01:30</span><button class="btn ghost" type="button" id="pgo">開始 90 秒計時</button></div></section>
- <section class="card"><h3>質疑卡</h3><p>由另一組抽卡提問，被質疑的一組要用證據回應，不能只說「我覺得」。</p>
+   <li>我們找到的線索是：「${pt.clue}」</li>
+   <li>我們覺得李斯${S.notes[pid]?`：<strong>${esc(S.notes[pid])}</strong>`:'……，因為……'}</li>
+   <li>這提醒我們：${pt.insight}</li></ol>
+  <div class="row"><span class="tdisp" id="pdisp" style="font-size:1.6rem">01:00</span><button class="btn ghost" type="button" id="pgo">開始 60 秒計時</button></div></section>
+ <section class="card"><h3>質疑卡</h3><p>讓另一組抽卡問問題，台上的組要用課文回答。</p>
   <div class="challenge" id="chal">點下方按鈕抽卡</div><div class="row"><button class="btn" type="button" id="draw">抽一張質疑卡</button></div></section>
- <section class="card"><h3>進階思辨：李斯真的具有同理心嗎？</h3>
-  <p>李斯主張接納外來人才，是出於同理心，還是政治利益？</p>
-  <div class="opts" id="stances">${STANCES.map((s,i)=>`<button type="button" class="opt${d.stance===i?' sel':''}" data-stance="${i}">${s}</button>`).join('')}</div>
-  <p class="lbl">挑選支持你們立場的證據，並注意它的類型</p>
-  <div class="ev" id="evs">${EVIDENCE.map((e,i)=>`<button type="button" class="opt${d.ev.includes(i)?' sel':''}" data-ev="${i}" aria-pressed="${d.ev.includes(i)}"><em class="k-${e.k}">${e.kl}</em>${e.t}</button>`).join('')}</div>
-  <p class="fbline ${d.ev.some(i=>EVIDENCE[i].k==='guess')?'bad':'good'}" id="evwarn" ${d.ev.length?'':'hidden'}>${d.ev.some(i=>EVIDENCE[i].k==='guess')?'你們用了「推測」類證據。可以使用，但發表時要說清楚：這是推論，不是文本事實。':'很好，你們的證據都有文本或史料依據。'}</p>
-  <label class="lbl" for="dtext">我們的論述</label>
-  <textarea class="field" id="dtext" placeholder="我們認為……因為課文中……不過也要注意……">${esc(d.text)}</textarea>
-  <div class="note"><strong>思辨提醒：</strong>人的行動可能受多種動機影響。理解一個人的動機，不等於全盤認同他的做法。</div></section>
- <section class="card"><h3>全班立場統計</h3><p>教師可在投影畫面上逐組記錄。</p>
-  <div class="tally" id="tally">${STANCES.map((s,i)=>`<div class="tl"><span>${s}</span><span class="n">${S.tally[i]}</span><div class="bar"><i style="width:${total?S.tally[i]/total*100:0}%"></i></div><div class="row"><button class="ib" type="button" data-tal="${i}" data-d="1">＋1</button><button class="ib" type="button" data-tal="${i}" data-d="-1">−1</button></div></div>`).join('')}</div></section>`+
+ <section class="card"><h3>挑戰題：李斯幫外來人才說話，是因為？</h3>
+  <div class="opts">${STANCES.map((s,i)=>`<button type="button" class="opt${d.stance===i?' sel':''}" data-stance="${i}">${s}</button>`).join('')}</div>
+  <p class="lbl">選一個你們的理由（注意它是哪一種）</p>
+  <div class="opts ev">${EVIDENCE.map((e,i)=>`<button type="button" class="opt${d.ev.includes(i)?' sel':''}" data-ev="${i}" aria-pressed="${d.ev.includes(i)}"><em class="k-${e.k}">${e.kl}</em>${e.t}</button>`).join('')}</div>
+  ${d.ev.length?`<p class="fbline ${d.ev.some(i=>EVIDENCE[i].k==='guess')?'bad':'good'}">${d.ev.some(i=>EVIDENCE[i].k==='guess')?'你們選了「我們猜的」。可以用，但發表時要說：「這是我們的推測。」':'很好，你們的理由有課文或史書可以證明。'}</p>`:''}
+  <div class="note"><strong>小提醒：</strong>一個人做一件事，可能有好幾個原因。了解他的原因，不代表要完全同意他。</div></section>
+ <section class="card"><h3>全班投票統計</h3><p>老師可以在投影畫面上逐組加票。</p>
+  <div class="tally">${STANCES.map((s,i)=>`<div class="tl"><span>${s}</span><span class="n">${S.tally[i]}</span><div class="bar"><i style="width:${total?S.tally[i]/total*100:0}%"></i></div><div class="row"><button class="ib" type="button" data-tal="${i}" data-d="1">＋1</button><button class="ib" type="button" data-tal="${i}" data-d="-1">−1</button></div></div>`).join('')}</div></section>`+
  nextBtn('exit','前往情緒解碼');
 }
 
 function renderExit(){
- return head('第四階段｜5 分鐘','情緒解碼：如果是我呢？','從李斯的處境，回到自己的高三生活，完成你的情緒偵探出口卡。')+
+ return head('第四階段｜5 分鐘','情緒解碼：如果是我呢？','回到自己的生活。可以點選詞語快速填寫，也可以自己寫。')+
  `<section class="card"><h3>我的情緒偵探出口卡</h3>
-  ${EXITQ.map((q,i)=>`<label class="lbl" for="ex${i}">0${i+1}｜${q}</label><textarea class="field" id="ex${i}" data-exit="${i}">${esc(S.exit[i])}</textarea>`).join('')}
-  <div class="note">可以寫虛構事件，不必揭露真實的私人經驗。內容只存在這台裝置上。</div>
-  <div class="row"><button class="btn ghost" type="button" id="cpexit">複製出口卡內容</button></div></section>`+
+  ${EXITQ.map((e,i)=>`<label class="lbl" for="ex${i}">0${i+1}｜${e.q}</label>
+   <div class="row">${e.chips.map(c=>`<button type="button" class="chip sm" data-fill="${i}" data-v="${c}">${c}</button>`).join('')}</div>
+   <textarea class="field" id="ex${i}" data-exit="${i}">${esc(S.exit[i])}</textarea>`).join('')}
+  <div class="note">可以寫想像的例子，不用寫自己真實的私事。內容只存在這台裝置上。</div>
+  <div class="row"><button class="btn ghost" type="button" id="cpexit">複製出口卡</button></div></section>`+
  nextBtn('report','查看偵探報告');
 }
 
 function reportText(){
- const emo=[...S.emos,S.emoCustom.trim()].filter(Boolean);
- const L=[];
- L.push('【李斯情緒偵探報告】');
- L.push('偵探小組：'+(S.group||'（未填寫）'));
- L.push('取得線索：'+doneCount()+'/5');
- L.push('');
- L.push('一、案件發生');
- L.push('推測李斯的情緒：'+(emo.join('、')||'（未選）'));
- L.push('我們的選擇：'+(S.choice!==null?CHOICES[S.choice].t:'（未選）'));
- L.push('');
- L.push('二、偵探蒐證');
- TASKS.forEach(t=>L.push(`任務${'一二三四五'[t.id-1]}｜${t.title}（${taskDone(t.id)?'已破解':'未完成'}）\n　推理：${S.notes[t.id]||'（未填寫）'}`));
- L.push('');
- L.push('三、真相推理');
- L.push('發表任務：任務'+'一二三四五'[S.present-1]);
- L.push('李斯有同理心嗎？立場：'+(S.debate.stance!==null?STANCES[S.debate.stance]:'（未選）'));
- L.push('證據：'+(S.debate.ev.map(i=>`［${EVIDENCE[i].kl}］${EVIDENCE[i].t}`).join('；')||'（未選）'));
- L.push('論述：'+(S.debate.text||'（未填寫）'));
- L.push('');
- L.push('四、情緒解碼（出口卡）');
- EXITQ.forEach((q,i)=>L.push(`0${i+1} ${q}\n　${S.exit[i]||'（未填寫）'}`));
+ const emo=[...S.emos,S.emoCustom.trim()].filter(Boolean),L=[];
+ L.push('【李斯情緒偵探報告】','偵探小組：'+(S.group||'（未填寫）'),
+  '本組任務：'+(S.mine?`任務${CN[S.mine-1]}｜${findTask(S.mine).title}（${taskDone(S.mine)?'已破解':'未完成'}）`:'（未選）'),
+  '取得線索：'+doneCount()+'/5','','一、案件發生','推測李斯的情緒：'+(emo.join('、')||'（未選）'),
+  '我們的選擇：'+(S.choice!==null?CHOICES[S.choice].t:'（未選）'),'','二、偵探蒐證');
+ TASKS.filter(t=>t.id===S.mine||taskDone(t.id)||S.notes[t.id]).forEach(t=>L.push(`任務${CN[t.id-1]}（${taskDone(t.id)?'已破解':'未完成'}）：${S.notes[t.id]||'（未填寫推理）'}`));
+ L.push('','三、挑戰題','立場：'+(S.debate.stance!==null?STANCES[S.debate.stance]:'（未選）'),
+  '理由：'+(S.debate.ev.map(i=>`［${EVIDENCE[i].kl}］${EVIDENCE[i].t}`).join('；')||'（未選）'),'','四、出口卡');
+ EXITQ.forEach((e,i)=>L.push(`0${i+1} ${e.q}\n　${S.exit[i]||'（未填寫）'}`));
  return L.join('\n');
 }
 function renderReport(){
- const n=doneCount(),emo=[...S.emos,S.emoCustom.trim()].filter(Boolean);
- const sealed=n===5;
- const h=head('結案','李斯情緒偵探報告',sealed?'五片線索全部到手，本案正式結案。':`目前取得 ${n}/5 片線索。完成所有蒐證任務即可蓋章結案。`)+
+ const emo=[...S.emos,S.emoCustom.trim()].filter(Boolean),sealed=S.mine&&taskDone(S.mine);
+ const h=head('結案','李斯情緒偵探報告',sealed?'本組任務破解成功，正式結案！'+(doneCount()>1?`另外還挑戰成功 ${doneCount()-1} 個任務。`:''):'完成本組負責的任務，就能蓋章結案。')+
  `<section class="card">${sealed?`<span class="seal${S.sealed?'':' stamp'}">結案</span>`:''}
   <h3>從李斯的危機到情緒管理</h3>
   <div class="flow">
-   <div><h4>事件</h4><p>秦國下達逐客令，李斯面臨可能遭到排除的處境。</p></div>
-   <div><h4>情緒</h4><p>你們推測：<strong>${esc(emo.join('、')||'害怕、焦慮、憤怒')}</strong>。覺察情緒與背後的需求。</p></div>
-   <div><h4>思考</h4><p>分析局勢、秦王立場與政策後果。換位思考與風險評估。</p></div>
-   <div><h4>行動</h4><p>寫下〈諫逐客書〉，運用舉例、對比與利害分析說服秦王。</p></div>
+   <div><h4>事件</h4><p>秦國下令趕走外國人才，李斯也在名單裡。</p></div>
+   <div><h4>情緒</h4><p>你們推測：<strong>${esc(emo.join('、')||'害怕、生氣、不甘心')}</strong>。先看見自己的情緒。</p></div>
+   <div><h4>思考</h4><p>想想秦王在乎什麼，這個決定會帶來什麼後果。</p></div>
+   <div><h4>行動</h4><p>寫下〈諫逐客書〉，用舉例、找矛盾、講後果說服秦王。</p></div>
   </div></section>
- <section class="card"><h3>報告全文</h3><pre class="report" id="rep">${esc(reportText())}</pre>
+ <section class="card"><h3>報告全文</h3><pre class="report">${esc(reportText())}</pre>
   <div class="row"><button class="btn" type="button" id="cprep">複製報告</button>
   <span class="confirm" id="resetbox"><button class="btn ghost" type="button" id="reset">清除本組資料，重新開案</button></span></div></section>`;
  if(sealed&&!S.sealed){S.sealed=true;save();}
@@ -447,52 +425,54 @@ function renderReport(){
 }
 
 function render(){
- const m=$('#main');
- m.innerHTML=({case:renderCase,clues:renderClues,reason:renderReason,exit:renderExit,report:renderReport})[S.stage]();
+ $('#main').innerHTML=({case:renderCase,clues:renderClues,reason:renderReason,exit:renderExit,report:renderReport})[S.stage]();
  renderSlips();
 }
 
 /* ---------- interactions ---------- */
-function rerenderSteps(id){const el=$('#steps-'+id);if(el)el.innerHTML=stepsHTML(TASKS.find(t=>t.id===id));renderSlips();}
-function solve(id,i){const x=st(id,i);x.solved=true;save();if(taskDone(id))toast(`取得線索 ${id}！（${doneCount()}/5）`);}
+function rerenderSteps(id){const el=$('#steps-'+id);if(el)el.innerHTML=stepHTML(findTask(id));renderSlips();
+ const ab=document.querySelector(`[data-mine="${id}"]`);if(ab)ab.classList.toggle('done',taskDone(id));}
+function solve(id){st(id).solved=true;save();toast(`取得線索 ${id}！`);}
 
 $('#main').addEventListener('click',e=>{
- const go_=e.target.closest('[data-go]');if(go_){go(go_.dataset.go);return;}
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return;}
  const emo=e.target.closest('[data-emo]');
  if(emo){const v=emo.dataset.emo,i=S.emos.indexOf(v),cap=3-(S.emoCustom.trim()?1:0);
   if(i>=0)S.emos.splice(i,1);else if(S.emos.length<cap)S.emos.push(v);else{toast('最多選三個情緒');return;}
   save();render();return;}
  const ch=e.target.closest('[data-ch]');if(ch){S.choice=+ch.dataset.ch;save();render();return;}
+ const mn=e.target.closest('[data-mine]');if(mn){S.mine=+mn.dataset.mine;S.present=null;save();render();return;}
  const pr=e.target.closest('[data-pres]');if(pr){S.present=+pr.dataset.pres;save();render();return;}
  const sn=e.target.closest('[data-stance]');if(sn){S.debate.stance=+sn.dataset.stance;save();render();return;}
  const ev=e.target.closest('[data-ev]');if(ev){const k=+ev.dataset.ev,a=S.debate.ev,i=a.indexOf(k);i>=0?a.splice(i,1):a.push(k);save();render();return;}
  const tl=e.target.closest('[data-tal]');if(tl){const i=+tl.dataset.tal;S.tally[i]=Math.max(0,S.tally[i]+ +tl.dataset.d);save();render();return;}
- if(e.target.id==='draw'){const c=$('#chal');let n;do{n=CHALLENGES[Math.floor(Math.random()*CHALLENGES.length)];}while(n===c.textContent&&CHALLENGES.length>1);c.textContent=n;return;}
+ const fl=e.target.closest('[data-fill]');if(fl){const i=+fl.dataset.fill,v=fl.dataset.v,cur=S.exit[i].trim();
+  if(!cur.includes(v))S.exit[i]=cur?cur+'、'+v:v;const ta=$('#ex'+i);if(ta)ta.value=S.exit[i];save();return;}
+ if(e.target.id==='draw'){const c=$('#chal');let n;do{n=CHALLENGES[Math.floor(Math.random()*CHALLENGES.length)];}while(n===c.textContent);c.textContent=n;return;}
  if(e.target.id==='pgo'){presentTimer();return;}
- if(e.target.id==='cpexit'){copy(EXITQ.map((q,i)=>`0${i+1}｜${q}\n${S.exit[i]}`).join('\n\n'));return;}
+ if(e.target.id==='cpexit'){copy(EXITQ.map((x,i)=>`0${i+1}｜${x.q}\n${S.exit[i]}`).join('\n\n'));return;}
  if(e.target.id==='cprep'){copy(reportText());return;}
  if(e.target.id==='reset'){$('#resetbox').innerHTML='確定清除這台裝置上的所有作答？<button class="btn" type="button" id="reset2">確定清除</button><button class="btn ghost" type="button" id="reset0">取消</button>';return;}
  if(e.target.id==='reset0'){render();return;}
  if(e.target.id==='reset2'){S=fresh();save();go('case');toast('已重新開案');return;}
 
  const a=e.target.closest('[data-act]');if(!a)return;
- const stepEl=a.closest('[data-task]');const id=+stepEl.dataset.task,i=+stepEl.dataset.step;
- const task=TASKS.find(t=>t.id===id),s=task.steps[i],x=st(id,i),k=+a.dataset.k;
+ const id=+a.closest('[data-task]').dataset.task,task=findTask(id),s=task.step,x=st(id),k=+a.dataset.k;
  if(x.solved&&s.type!=='single')return;
  switch(a.dataset.act){
-  case 'single':x.picked=x.picked||[];if(!x.picked.includes(k))x.picked.push(k);if(s.options[k].ok)solve(id,i);break;
+  case 'single':x.picked=x.picked||[];if(!x.picked.includes(k))x.picked.push(k);if(s.options[k].ok&&!x.solved)solve(id);break;
   case 'multi':x.sel=x.sel||[];{const j=x.sel.indexOf(k);j>=0?x.sel.splice(j,1):x.sel.push(k);}x.checked=false;break;
-  case 'check':{const sel=x.sel||[];const wrong=sel.filter(q=>!s.options[q].ok).length;const miss=s.options.filter((o,q)=>o.ok&&!sel.includes(q)).length;
-   x.checked=true;if(!wrong&&!miss){solve(id,i);}else{x.solved=false;x.msg=wrong?`有 ${wrong} 個選項缺乏證據，看看紅色的說明。`:`還漏了 ${miss} 個，再想想。`;}break;}
+  case 'check':{const sel=x.sel||[],wrong=sel.filter(q=>!s.options[q].ok).length,miss=s.options.filter((o,q)=>o.ok&&!sel.includes(q)).length;
+   x.checked=true;if(!wrong&&!miss)solve(id);else x.msg=wrong?'有一個是陷阱，看看紅色的說明，把它取消。':`還少勾了 ${miss} 個，再想想。`;break;}
   case 'ma':x.a=k;break;
   case 'mb':if(x.a===undefined||x.a===null){toast('先點左邊的項目');return;}
-   if(x.a===k){x.m=x.m||[];x.m.push(k);x.a=null;if(x.m.length===s.pairs.length)solve(id,i);}
-   else{x.a=null;save();rerenderSteps(id);const el=document.querySelector(`[data-task="${id}"][data-step="${i}"] [data-act="mb"][data-k="${k}"]`);if(el)el.classList.add('shake');return;}
+   if(x.a===k){x.m=x.m||[];x.m.push(k);x.a=null;if(x.m.length===s.pairs.length)solve(id);}
+   else{x.a=null;save();rerenderSteps(id);const el=document.querySelector(`#steps-${id} [data-act="mb"][data-k="${k}"]`);if(el)el.classList.add('shake');toast('不太對，再試一次');return;}
    break;
   case 'pick':x.sel=k;x.msg='';break;
-  case 'drop':{if(x.sel===undefined||x.sel===null){toast('先選一張句子卡');return;}const b=+a.dataset.b,it=s.items[x.sel];
-   if(it.b===b){x.p=x.p||{};x.p[x.sel]=b;x.sel=null;x.msg='';if(Object.keys(x.p).length===s.items.length)solve(id,i);}
-   else{x.msg=`「${it.t.slice(0,10)}……」不屬於「${s.bins[b].n}」。提示：${s.bins[it.b].d.replace('用','它在用').replace('指出','它在指出').replace('說明','它在說明')}。`;x.sel=null;}
+  case 'drop':{if(x.sel===undefined||x.sel===null){toast('先點一張句子卡');return;}const b=+a.dataset.b,it=s.items[x.sel];
+   if(it.b===b){x.p=x.p||{};x.p[x.sel]=b;x.sel=null;x.msg='';if(Object.keys(x.p).length===s.items.length)solve(id);}
+   else{x.msg=`不是「${s.bins[b].n}」喔。再看一次白話：「${it.w}」`;x.sel=null;}
    break;}
  }
  save();rerenderSteps(id);
@@ -504,15 +484,15 @@ $('#main').addEventListener('input',e=>{
  else if(t.id==='emoc'){S.emoCustom=t.value;if(t.value.trim()&&S.emos.length>2)S.emos.length=2;const c=$('#emocount');if(c)c.textContent=`已選 ${S.emos.length+(t.value.trim()?1:0)}/3`;
    document.querySelectorAll('[data-emo]').forEach(b=>b.setAttribute('aria-pressed',S.emos.includes(b.dataset.emo)));}
  else if(t.dataset.note)S.notes[t.dataset.note]=t.value;
- else if(t.id==='dtext')S.debate.text=t.value;
  else if(t.dataset.exit!==undefined)S.exit[+t.dataset.exit]=t.value;
  save();
 });
 
 let prun=null;
-function presentTimer(){const d=$('#pdisp'),b=$('#pgo');if(prun){clearInterval(prun);prun=null;b.textContent='開始 90 秒計時';return;}
- let s=90;d.textContent=fmt(s);d.classList.remove('alarm');b.textContent='停止';
- prun=setInterval(()=>{s--;const dd=$('#pdisp');if(!dd){clearInterval(prun);prun=null;return;}dd.textContent=fmt(s);if(s<=30)dd.style.color='var(--bronze)';if(s<=0){clearInterval(prun);prun=null;dd.classList.add('alarm');const bb=$('#pgo');if(bb)bb.textContent='再計時一次';}},1000);}
+function presentTimer(){const d=$('#pdisp'),b=$('#pgo');if(prun){clearInterval(prun);prun=null;b.textContent='開始 60 秒計時';return;}
+ let s=60;d.textContent=fmt(s);d.classList.remove('alarm');d.style.color='';b.textContent='停止';
+ prun=setInterval(()=>{s--;const dd=$('#pdisp');if(!dd){clearInterval(prun);prun=null;return;}dd.textContent=fmt(s);if(s<=15)dd.style.color='var(--bronze)';
+  if(s<=0){clearInterval(prun);prun=null;dd.classList.add('alarm');const bb=$('#pgo');if(bb)bb.textContent='再計時一次';}},1000);}
 
 function copy(text){
  const fallback=()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('已複製');}catch(e){toast('請手動選取文字複製');}ta.remove();};
