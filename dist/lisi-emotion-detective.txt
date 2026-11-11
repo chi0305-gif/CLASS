@@ -162,6 +162,17 @@ pre.report{white-space:pre-wrap;font-family:var(--f-body);font-size:.9rem;backgr
 .challenge{font-family:var(--f-display);font-size:1.35rem;padding:14px 18px;border:2px solid var(--seal);color:var(--seal);border-radius:var(--r);text-align:center}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:999px;font-size:.9rem;z-index:20}
 .confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+/* teacher demo */
+.phases{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem}
+.phases span{padding:2px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted)}
+.phases span.now{border-color:var(--bronze);background:var(--bronze);color:var(--surface);font-weight:700}
+.phases span.past{border-color:var(--bronze);color:var(--bronze)}
+.think{display:grid;gap:10px}
+.think li{display:grid;gap:2px}
+.think ol{margin:0;padding-left:1.4em;display:grid;gap:12px}
+.think .say{font-family:var(--f-display);font-size:1.12rem;line-height:1.75}
+.think .say::before{content:"老師放聲思考：";font-family:var(--f-body);font-size:.78rem;color:var(--bronze);font-weight:700;display:block}
+.think .say.class::before{content:"全班一起說：";color:var(--patina)}
 @media (max-width:560px){.match{grid-template-columns:1fr}.brand h1{font-size:1.15rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -192,7 +203,7 @@ pre.report{white-space:pre-wrap;font-family:var(--f-body);font-size:.9rem;backgr
 /* ---------- data ---------- */
 const STAGES=[
  {id:'case',n:'01',name:'案件發生',min:5},
- {id:'clues',n:'02',name:'偵探蒐證',min:8},
+ {id:'clues',n:'02',name:'偵探蒐證',min:10},
  {id:'reason',n:'03',name:'真相推理',min:10},
  {id:'exit',n:'04',name:'情緒解碼',min:5},
  {id:'report',n:'結案',name:'偵探報告',min:0}
@@ -243,6 +254,17 @@ const TASKS=[
     ['逐客以資敵國','把人才趕走，等於送給敵國'],['內自虛','秦國自己變空、變弱'],['求國無危，不可得也','想要國家安全，不可能']]},
   insight:'做決定之前，不只問「我想不想做」，也要問「這樣做會影響誰？會有什麼後果？」'}
 ];
+const DEMO=[
+ {ph:0,h:'步驟 1｜先讀線索',quote:'此四君者，皆以客之功。由此觀之，客何負於秦哉？',bh:'這四位君王都是靠客卿的功勞成功的。這樣看來，客卿哪裡對不起秦國呢？',
+  say:'我先讀原文，再看白話。這句話在說：秦國以前的四位君王，都是靠外來人才才成功的。'},
+ {ph:0,h:'步驟 2｜圈出關鍵字',say:'我注意到「何負」，意思是「哪裡對不起」。這是一個反問句，李斯不是真的在問問題，而是在說：「客卿根本沒有對不起秦國！」反問句的語氣很強。'},
+ {ph:0,h:'步驟 3｜推論情緒',say:'語氣這麼強，我推測李斯心裡可能覺得「委屈」、「不服氣」。不過要注意，這是我的推測，課文沒有直接寫他的心情。'},
+ {ph:0,h:'步驟 4｜寫成一句話',say:'我把推理寫成一句話：「我覺得李斯很委屈，因為課文說『客何負於秦哉』。」你看，就是「我覺得……，因為課文說……」。'},
+ {ph:1,h:'換全班一起試',quote:'今取人則不然，不問可否，不論曲直，非秦者去，為客者逐。',bh:'現在選用人才卻不是這樣，不問能不能做、不管對或錯，不是秦國人就叫他走，是客卿就趕出去。',
+  say:'請大家想一想：讀到這句，李斯可能有什麼感覺？證據是哪幾個字？',ans:'可能覺得「不公平」、「生氣」。證據是「不問可否，不論曲直」：完全不看能力、不管對錯。所以可以說：「我覺得李斯覺得不公平，因為課文說『不問可否，不論曲直』。」'},
+ {ph:2,h:'換你們上場！',say:'剛剛的四個步驟：讀線索、圈關鍵字、推論情緒、寫成一句話。現在請各組選出老師分配的任務，用一樣的方法破解它。'}
+];
+const PHASES=['我做：老師示範','我們一起做','你們做：小組破解'];
 const CHALLENGES=['你們的證據是課文哪一句？','如果你是秦王，你會被說服嗎？','這是課文寫的，還是你們猜的？','換成學校、打工或實習，會是什麼情況？','有沒有別組的看法跟你們不一樣？'];
 const STANCES=['他能體會被趕走的人的感受','他想保住官位，也為了秦國利益','兩種原因都有'];
 const EVIDENCE=[
@@ -258,7 +280,7 @@ const EXITQ=[
 
 /* ---------- state ---------- */
 const KEY='lisi-detective-v2';
-function fresh(){return{stage:'case',group:'',mine:null,emos:[],emoCustom:'',choice:null,
+function fresh(){return{stage:'case',group:'',mine:null,demo:0,demoAns:false,emos:[],emoCustom:'',choice:null,
   t:{},notes:{},present:null,debate:{stance:null,ev:[],text:''},tally:[0,0,0],exit:['','',''],sealed:false};}
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw));}catch(e){}
@@ -355,9 +377,20 @@ function taskCard(task,mine){
   <label class="lbl" for="note-${task.id}">一句話推理：我們覺得李斯……，因為課文說……</label>
   <input class="field" id="note-${task.id}" data-note="${task.id}" placeholder="我們覺得李斯很生氣，因為課文說「竊以為過矣」" value="${esc(S.notes[task.id]||'')}"></section>`;
 }
+function demoHTML(){
+ const n=S.demo,cur=DEMO[n],ph=cur.ph;
+ const shown=DEMO.slice(0,n+1).filter(d=>d.ph===ph);
+ const q=shown.find(d=>d.quote);
+ return `<div class="phases">${PHASES.map((p,i)=>`<span class="${i===ph?'now':i<ph?'past':''}">${p}</span>`).join('<span style="border:0;padding:0">→</span>')}</div>
+  ${q?`<div class="quote"><small>${ph===0?'示範線索':'練習線索'}</small>${q.quote}<span class="bh"><b>白話</b>${q.bh}</span></div>`:''}
+  <div class="think"><ol>${shown.map(d=>`<li><span class="lbl">${d.h}</span><p class="say${ph===1&&d.ans?' class':''}">${d.say}</p>
+   ${d.ans?(S.demoAns?`<p class="fbline good">${d.ans}</p>`:`<div class="row"><button type="button" class="btn ghost" data-demo="ans">公布參考答案</button></div>`):''}</li>`).join('')}</ol></div>
+  <div class="row">${n<DEMO.length-1?`<button type="button" class="btn" data-demo="next">下一步</button>`:''}${n>0?`<button type="button" class="btn ghost" data-demo="reset">從頭示範</button>`:''}</div>`;
+}
 function renderClues(){
- let h=head('第二階段｜8 分鐘','偵探蒐證：每組破解一個任務','每組只要完成老師分配的一個任務。做完還有時間，可以挑戰其他任務。')+
- `<section class="card"><h3>本組負責的任務</h3><div class="assign">${TASKS.map(t=>`<button type="button" class="opt${S.mine===t.id?' sel':''}${taskDone(t.id)?' done':''}" data-mine="${t.id}"><b>任務${CN[t.id-1]}</b>${t.title}</button>`).join('')}</div></section>`;
+ let h=head('第二階段｜2 分鐘示範＋8 分鐘任務','偵探蒐證：每組破解一個任務','老師先示範一次怎麼推理，接著全班一起練習，最後各組完成老師分配的任務。')+
+ `<section class="card"><div class="task-top"><h3>老師示範卡</h3><span class="tag">投影給全班看</span></div><div id="demo">${demoHTML()}</div></section>
+ <section class="card"><h3>本組負責的任務</h3><div class="assign">${TASKS.map(t=>`<button type="button" class="opt${S.mine===t.id?' sel':''}${taskDone(t.id)?' done':''}" data-mine="${t.id}"><b>任務${CN[t.id-1]}</b>${t.title}</button>`).join('')}</div></section>`;
  if(!S.mine)return h+`<p class="note">先點上面的按鈕，選出老師分配給你們的任務。</p>`;
  const others=TASKS.filter(t=>t.id!==S.mine);
  h+=taskCard(findTask(S.mine),true);
@@ -448,6 +481,9 @@ $('#main').addEventListener('click',e=>{
   if(i>=0)S.emos.splice(i,1);else if(S.emos.length<cap)S.emos.push(v);else{toast('最多選三個情緒');return;}
   save();render();return;}
  const ch=e.target.closest('[data-ch]');if(ch){S.choice=+ch.dataset.ch;save();render();return;}
+ const dm=e.target.closest('[data-demo]');
+ if(dm){const v=dm.dataset.demo;if(v==='next')S.demo=Math.min(S.demo+1,DEMO.length-1);else if(v==='reset'){S.demo=0;S.demoAns=false;}else S.demoAns=true;
+  save();$('#demo').innerHTML=demoHTML();return;}
  const mn=e.target.closest('[data-mine]');if(mn){S.mine=+mn.dataset.mine;S.present=null;save();render();return;}
  const pr=e.target.closest('[data-pres]');if(pr){S.present=+pr.dataset.pres;save();render();return;}
  const sn=e.target.closest('[data-stance]');if(sn){S.debate.stance=+sn.dataset.stance;save();render();return;}
